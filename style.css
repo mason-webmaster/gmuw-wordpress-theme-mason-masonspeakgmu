@@ -1,0 +1,48 @@
+/*
+ Theme Name:   Kuma Child
+ Description:  Kuma Child Theme
+ Author:       Britney Wright
+ Template:     kuma
+ Version:      1.0.0
+*/
+
+
+@import url("../kuma/style.css");
+
+
+/* =Theme customization starts here
+-------------------------------------------------------------- */
+
+.date-and-time {
+	display: none;
+}
+
+.speaker {
+	display: flex;
+}
+
+.headshot {
+	min-width: 150px;
+	margin-right: 20px;
+}
+
+.gfield_time_hour label {
+	display: none!important;
+}
+
+.gfield_time_hour:after {
+	content: "Hour";
+	font-size: 11px;
+	letter-spacing: 0.5pt;
+}
+
+.gfield_time_minute label {
+	display: none!important;
+}
+
+.gfield_time_minute:after {
+	content: "Minutes";
+	font-size: 11px;
+	letter-spacing: 0.5pt;	
+}
+
