@@ -29,7 +29,10 @@ function populate_posts($form){
 
 class SH_Walker_TaxonomyDropdown extends Walker_CategoryDropdown{
  
-    function start_el(&$output, $category, $depth, $args) {
+    public function start_el(&$output, $data_object, $depth = 0, $args = [], $current_object_id = 0) {
+        // In the parent class, $data_object represents the category/term object
+        $category = $data_object;
+
         $pad = str_repeat('&nbsp;', $depth * 3);
         $cat_name = apply_filters('list_cats', $category->name, $category);
  
@@ -40,15 +43,15 @@ class SH_Walker_TaxonomyDropdown extends Walker_CategoryDropdown{
         $value = ($args['value']=='slug' ? $category->slug : $category->term_id );
  
         $output .= "\t<option class=\"level-$depth\" value=\"".$value."\"";
-        if ( $value === (string) $args['selected'] ){ 
+        if ( isset($args['selected']) && $value === (string) $args['selected'] ){
             $output .= ' selected="selected"';
         }
         $output .= '>';
         $output .= $pad.$cat_name;
-        if ( $args['show_count'] )
+        if ( !empty($args['show_count']) )
             $output .= '&nbsp;&nbsp;('. $category->count .')';
  
         $output .= "</option>\n";
-        }
+    }
  
 }
